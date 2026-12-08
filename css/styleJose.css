@@ -1,0 +1,381 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #ffffff;
+    color: #393333;
+}
+
+/* ENCABEZADO */
+
+header {
+    background: #f8eeee;
+    text-align: center;
+    padding: 28px 15px;
+}
+
+header small {
+    color: #b77d8e;
+    letter-spacing: 2px;
+    font-size: 10px;
+}
+
+header h1 {
+    font-size: 32px;
+    font-weight: normal;
+    margin: 8px 0;
+}
+
+header p {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #888;
+}
+
+/* CONTENEDOR */
+
+.contenedor {
+    max-width: 780px;
+    margin: 35px auto;
+    padding: 0 15px;
+    display: grid;
+    grid-template-columns: 1fr 230px;
+    gap: 28px;
+}
+
+/* TITULOS */
+
+.seccion {
+    margin-bottom: 25px;
+}
+
+.titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.numero {
+    background: #c58b9c;
+    color: white;
+    border-radius: 50%;
+    width: 21px;
+    height: 21px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.titulo h2 {
+    font-size: 18px;
+    font-weight: normal;
+}
+
+.descripcion {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    color: #888;
+    margin-left: 31px;
+    margin-bottom: 15px;
+}
+
+/* SERVICIOS */
+
+.servicios {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.servicio {
+    border: 1px solid #e9e5e5;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.servicio:hover,
+.servicio.seleccionado {
+    border-color: #c58b9c;
+    background: #fcf5f6;
+}
+
+.servicio input {
+    accent-color: #bd8294;
+}
+
+.imagen-servicio {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #f0dddd, #f8eeee);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #a77e87;
+    font-size: 8px;
+}
+
+.servicio h3 {
+    font-size: 12px;
+    font-weight: normal;
+    margin-bottom: 5px;
+}
+
+.servicio p {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    color: #888;
+    margin-bottom: 4px;
+}
+
+.servicio span {
+    font-size: 9px;
+    color: #b77d8e;
+}
+
+/* CALENDARIO */
+
+.calendario {
+    border: 1px solid #e9e5e5;
+    padding: 15px;
+    max-width: 340px;
+    margin-top: 15px;
+}
+
+.mes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.mes h3 {
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.mes button {
+    background: #f8eeee;
+    border: none;
+    padding: 5px 10px;
+    color: #a87584;
+    cursor: pointer;
+}
+
+.dias {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    gap: 7px;
+}
+
+.dias span {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+}
+
+.dias .nombre-dia {
+    color: #888;
+    padding-bottom: 8px;
+}
+
+.dia {
+    padding: 7px 0;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.dia:hover,
+.dia.activo {
+    background: #c58b9c;
+    color: white;
+}
+
+.dia.vacio,
+.dia.deshabilitado {
+    color: #ccc;
+    cursor: default;
+}
+
+.dia.deshabilitado:hover {
+    background: transparent;
+    color: #ccc;
+}
+
+/* HORARIOS */
+
+.horarios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.horario {
+    border: 1px solid #e8dddd;
+    background: white;
+    padding: 9px 14px;
+    color: #6b5b60;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.horario:hover,
+.horario.activo {
+    background: #c58b9c;
+    color: white;
+    border-color: #c58b9c;
+}
+
+.horario:disabled {
+    color: #ccc;
+    background: #f5f5f5;
+    cursor: not-allowed;
+    border-color: #eee;
+}
+
+/* DATOS DEL CLIENTE */
+
+.datos {
+    display: grid;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.datos input {
+    padding: 11px;
+    border: 1px solid #e9e5e5;
+    outline: none;
+    font-size: 12px;
+}
+
+.datos input:focus {
+    border-color: #c58b9c;
+}
+
+/* RESUMEN */
+
+.resumen {
+    border: 1px solid #eee7e7;
+    padding: 12px;
+    height: fit-content;
+    box-shadow: 0 2px 8px #00000008;
+}
+
+.imagen-resumen {
+    background: linear-gradient(135deg, #f0dddd, #f8eeee);
+    height: 90px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #a77e87;
+    font-size: 10px;
+    margin-bottom: 15px;
+}
+
+.resumen small {
+    color: #b77d8e;
+    letter-spacing: 2px;
+    font-size: 9px;
+}
+
+.resumen h2 {
+    font-size: 18px;
+    font-weight: normal;
+    margin: 10px 0 20px;
+}
+
+.detalle {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+    padding: 12px 0;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+}
+
+.detalle strong {
+    font-weight: normal;
+    text-align: right;
+}
+
+/* AYUDA */
+
+.ayuda {
+    background: #f8eeee;
+    padding: 12px;
+    margin-top: 20px;
+    font-size: 10px;
+}
+
+.ayuda p {
+    margin-top: 8px;
+    font-family: Arial, sans-serif;
+    color: #777;
+    line-height: 1.5;
+}
+
+/* VOLVER A PAGINA ANTERIOR */
+
+.volver {
+    display: block;
+    margin-top: 20px;
+    color: #a87584;
+    text-decoration: none;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.volver:hover {
+    color: #c58b9c;
+    text-decoration: underline;
+}
+
+/* BOTON RESERVAR */
+
+.btn-reservar {
+    width: 100%;
+    background: #c58b9c;
+    color: white;
+    border: none;
+    padding: 12px;
+    margin-top: 18px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.btn-reservar:hover {
+    background: #ad7185;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 650px) {
+
+    .contenedor {
+        grid-template-columns: 1fr;
+    }
+
+    .resumen {
+        grid-row: 1;
+    }
+
+    .servicios {
+        grid-template-columns: 1fr;
+    }
+
+    .calendario {
+        max-width: 100%;
+    }
+}

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset=""utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>RB Beauty Spa | belleza y cuidado profesional</title>
+        <link rel="stylesheet" href="css/styleJose.css">
+    </head>
+
+<body>
+    <header>
+        <a href="index.html">
+            <span>R&amp;G</span>
+            <span>Beauty Spa</span>
+        </a>
+        <h1>Reserva tu hora</h1>
+        <p>Elige tu servicio, revisa la disponibilidad y déjanos tus datos para solicitar tu atención.</p>
+    </header>
+
+    <div class="contenedor">
+
+        <main>
+
+            <!-- 1. SELECCIONAR SERVICIO -->
+
+            <section class="seccion">
+
+                <div class="titulo">
+                    <div class="numero">1</div>
+                    <h2>Selecciona tu servicio</h2>
+                </div>
+
+                <p class="descripcion">
+                    Elige el tratamiento que deseas realizar.
+                </p>
+
+                <div class="servicios">
+
+                    <label class="servicio">
+                        <input type="radio" name="servicio" value="Corte de cabello" data-duracion="45 min">
+
+                        <div class="imagen-servicio">Imagen</div>
+
+                        <div>
+                            <h3>Corte de cabello</h3>
+                            <p>Duración referencial: 45 min</p>
+                            <span>Consultar precio</span>
+                        </div>
+                    </label>
+
+                    <label class="servicio">
+                        <input type="radio" name="servicio" value="Coloración" data-duracion="120 min">
+
+                        <div class="imagen-servicio">Imagen</div>
+
+                        <div>
+                            <h3>Coloración</h3>
+                            <p>Duración referencial: 120 min</p>
+                            <span>Consultar precio</span>
+                        </div>
+                    </label>
+
+                    <label class="servicio">
+                        <input type="radio" name="servicio" value="Limpieza facial" data-duracion="60 min">
+
+                        <div class="imagen-servicio">Imagen</div>
+
+                        <div>
+                            <h3>Limpieza facial</h3>
+                            <p>Duración referencial: 60 min</p>
+                            <span>Consultar precio</span>
+                        </div>
+                    </label>
+
+                    <label class="servicio">
+                        <input type="radio" name="servicio" value="Tratamiento capilar" data-duracion="90 min">
+
+                        <div class="imagen-servicio">Imagen</div>
+
+                        <div>
+                            <h3>Tratamiento capilar</h3>
+                            <p>Duración referencial: 90 min</p>
+                            <span>Consultar precio</span>
+                        </div>
+                    </label>
+
+                </div>
+            </section>
+
+            <!-- 2. SELECCIONAR FECHA Y HORARIO -->
+
+            <section class="seccion">
+
+                <div class="titulo">
+                    <div class="numero">2</div>
+                    <h2>Selecciona fecha y horario</h2>
+                </div>
+
+                <p class="descripcion">
+                    Selecciona un día disponible para tu cita.
+                </p>
+
+                <div class="calendario">
+
+                    <div class="mes">
+                        <button onclick="cambiarMes(-1)">‹</button>
+
+                        <h3 id="nombreMes"></h3>
+
+                        <button onclick="cambiarMes(1)">›</button>
+                    </div>
+
+                    <div class="dias" id="calendario"></div>
+
+                </div>
+
+                <p class="descripcion" style="margin:15px 0 5px">
+                    Selecciona un horario disponible.
+                </p>
+
+                <div class="horarios" id="horarios">
+                    <p style="font-size:11px;color:#999">
+                        Primero selecciona una fecha.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- 3. DATOS PERSONALES -->
+
+            <section class="seccion">
+
+                <div class="titulo">
+                    <div class="numero">3</div>
+                    <h2>Tus datos personales</h2>
+                </div>
+
+                <p class="descripcion">
+                    Completa tus datos para solicitar la reserva.
+                </p>
+
+                <div class="datos">
+
+                    <input type="text" id="nombre" placeholder="Nombre completo" required>
+
+                    <input type="email" id="correo" placeholder="Correo electrónico" required>
+
+                    <input type="tel" id="telefono" placeholder="Número de teléfono" required>
+
+                </div>
+
+                <button class="btn-reservar" onclick="reservar()">
+                    Confirmar reserva
+                </button>
+
+            </section>
+
+        </main>
+
+        <!-- RESUMEN DE LA CITA -->
+
+        <aside class="resumen">
+
+            <div class="imagen-resumen">
+                Imagen RG Beauty
+            </div>
+
+            <small>TU RESERVA</small>
+
+            <h2>Resumen de tu cita</h2>
+
+            <div class="detalle">
+                <span>Servicio</span>
+                <strong id="resServicio">Por seleccionar</strong>
+            </div>
+
+            <div class="detalle">
+                <span>Fecha</span>
+                <strong id="resFecha">Por seleccionar</strong>
+            </div>
+
+            <div class="detalle">
+                <span>Horario</span>
+                <strong id="resHorario">Por seleccionar</strong>
+            </div>
+
+            <div class="detalle">
+                <span>Duración</span>
+                <strong id="resDuracion">Según servicio</strong>
+            </div>
+
+            <div class="ayuda">
+                <strong>¿Necesitas ayuda?</strong>
+
+                <p>
+                    Si tienes dudas sobre un servicio,
+                    contáctanos antes de confirmar tu cita.
+                </p>
+            </div>
+
+            <!-- BOTON VOLVER A LA PAGINA ANTERIOR -->
+
+            <a href="javascript:history.back()" class="volver">
+                ← Volver a la página anterior
+            </a>
+
+        </aside>
+
+    </div>
+    <script src="JS/main.js"></script>
+</body>
+</html>
