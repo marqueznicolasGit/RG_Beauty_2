@@ -13,13 +13,13 @@ body {
 /* ENCABEZADO */
 
 header {
-    background: #f8eeee;
+    background: #ffd5ef;
     text-align: center;
     padding: 28px 15px;
 }
 
 header small {
-    color: #b77d8e;
+    color: #c67b91;
     letter-spacing: 2px;
     font-size: 10px;
 }
@@ -45,6 +45,30 @@ header p {
     display: grid;
     grid-template-columns: 1fr 230px;
     gap: 28px;
+}
+.site-branding{
+    height: 100px;
+    width: auto;
+    display: flex;
+    align-items: center;
+    justify-content:center;
+    padding: 15px 40px;
+    gap: 20px;
+    flex-shrink: 0;
+}
+.site-logo-img{
+    height: auto;
+    width:auto;
+    object-fit:contain;
+    display:block;
+}
+.custom-logo-link{
+    height: 100px;
+    width: 100px;
+}
+.text-header{
+    display: block;
+    align-items: center;
 }
 
 /* TITULOS */
