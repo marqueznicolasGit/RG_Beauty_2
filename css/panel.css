@@ -1,0 +1,65 @@
+/* Login y panel administrativo: tonos neutros claros, acento cálido y texto legible (informe, Actividad 3) */
+:root { --tinta: #30272b; --suave: #766b70; --rosa: #c58b9c; --rosa-oscuro: #8f4a60; --fondo: #fcf9f7; --linea: #eadfe2; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+body { font: 15px/1.5 Arial, Helvetica, sans-serif; color: var(--tinta); background: var(--fondo); }
+h1, h2, h3 { font-family: Georgia, serif; font-weight: normal; }
+a { color: var(--rosa-oscuro); }
+input, select, textarea, button { font: inherit; }
+input, select, textarea { width: 100%; padding: 10px; border: 1px solid var(--linea); background: #fff; color: inherit; }
+input[type=checkbox] { width: auto; }
+label { display: grid; gap: 4px; font-size: 13px; color: var(--suave); }
+button { padding: 9px 14px; border: 1px solid var(--rosa-oscuro); background: #fff; color: var(--rosa-oscuro); cursor: pointer; }
+button.principal { background: var(--rosa-oscuro); color: #fff; }
+button:disabled { opacity: .6; cursor: wait; }
+.mensaje { color: #b3261e; min-height: 1.4em; font-size: 14px; }
+.mensaje.ok { color: #1d6b3a; }
+
+/* Login */
+.login { min-height: 100vh; display: grid; place-content: center; padding: 16px; }
+.tarjeta { width: min(360px, calc(100vw - 32px)); background: #fff; border: 1px solid var(--linea); padding: 28px; display: grid; gap: 14px; }
+.tarjeta h1 { text-align: center; }
+.tarjeta p.sub { text-align: center; color: var(--suave); font-size: 13px; }
+
+/* Panel */
+.panel { display: grid; grid-template-columns: 210px 1fr; min-height: 100vh; }
+nav { background: #332a2e; color: #fff; padding: 20px 14px; display: flex; flex-direction: column; gap: 6px; }
+nav h1 { font-size: 20px; }
+nav small { color: #e6d3d9; margin-bottom: 14px; }
+nav button { background: none; border: 0; color: #fff; text-align: left; }
+nav button.activo { background: var(--rosa-oscuro); }
+main { padding: 24px; min-width: 0; }
+main h2 { margin-bottom: 14px; }
+main h3 { margin: 22px 0 10px; }
+.barra { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 14px; }
+.barra label { min-width: 150px; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--linea); vertical-align: top; overflow-wrap: anywhere; }
+th { font-size: 12px; color: var(--suave); }
+.acciones { display: flex; flex-wrap: wrap; gap: 6px; }
+.acciones button { padding: 5px 9px; font-size: 13px; }
+.estado { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 12px; white-space: nowrap; background: #eee; }
+.estado.Confirmada { background: #dcefe2; }
+.estado.Pendiente { background: #fbeecb; }
+.estado.Atendida { background: #dde7f7; }
+.estado.Cancelada { background: #f6dcdc; }
+.cifras { display: flex; flex-wrap: wrap; gap: 12px; }
+.cifras div { background: #fff; border: 1px solid var(--linea); padding: 16px 26px; }
+.cifras strong { display: block; font: 30px Georgia, serif; }
+.dia-horario { display: grid; grid-template-columns: 90px 90px repeat(4, 1fr) auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+dialog { margin: auto; border: 1px solid var(--linea); padding: 22px; width: min(480px, calc(100vw - 32px)); }
+dialog::backdrop { background: #0006; }
+dialog form, dialog .cuerpo { display: grid; gap: 12px; }
+
+@media (max-width: 760px) {
+    .panel { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+    nav { flex-direction: row; flex-wrap: wrap; align-items: center; }
+    nav h1, nav small { width: 100%; margin: 0; }
+    main { padding: 16px; }
+    thead { display: none; }
+    table, tbody, tr, td { display: block; }
+    tr { border: 1px solid var(--linea); margin-bottom: 10px; }
+    td { border: 0; padding: 5px 10px; }
+    td::before { content: attr(data-t); display: block; font-size: 11px; color: var(--suave); }
+    .dia-horario { grid-template-columns: 1fr 1fr; padding-bottom: 10px; border-bottom: 1px solid var(--linea); }
+}

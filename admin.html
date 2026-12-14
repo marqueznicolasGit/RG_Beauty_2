@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RG Beauty | Panel administrativo</title>
+    <link rel="stylesheet" href="/css/panel.css">
+</head>
+
+<body>
+    <div class="panel" id="panel" hidden>
+        <nav>
+            <h1>RG Beauty</h1>
+            <small id="usuario"></small>
+            <button data-vista="citas">Agenda / Citas</button>
+            <button data-vista="servicios" data-propietaria>Servicios</button>
+            <button data-vista="horarios" data-propietaria>Horarios y bloqueos</button>
+            <button data-vista="clientes" data-propietaria>Clientes</button>
+            <button data-vista="resumen" data-propietaria>Resumen</button>
+            <button data-vista="asistente" data-propietaria>Asistente</button>
+            <button id="salir">Cerrar sesión</button>
+        </nav>
+
+        <main>
+            <p class="mensaje" id="mensaje" role="status"></p>
+
+            <section id="v-citas">
+                <h2>Agenda</h2>
+                <form class="barra" id="filtroCitas">
+                    <label>Desde <input type="date" name="desde" required></label>
+                    <label>Hasta <input type="date" name="hasta" required></label>
+                    <label>Estado
+                        <select name="estado">
+                            <option value="">Todos</option>
+                            <option>Pendiente</option>
+                            <option>Confirmada</option>
+                            <option>Atendida</option>
+                            <option>Cancelada</option>
+                        </select>
+                    </label>
+                    <button class="principal">Ver citas</button>
+                </form>
+                <div id="tablaCitas"></div>
+            </section>
+
+            <section id="v-servicios" hidden>
+                <h2>Servicios</h2>
+                <div class="barra"><button class="principal" id="nuevoServicio">Nuevo servicio</button></div>
+                <div id="tablaServicios"></div>
+            </section>
+
+            <section id="v-horarios" hidden>
+                <h2>Horarios de atención</h2>
+                <p>Marca los días hábiles. El segundo tramo es opcional (por ejemplo, después de colación).</p>
+                <h3>Horario semanal</h3>
+                <div id="semana"></div>
+                <h3>Días inhábiles (feriados, vacaciones)</h3>
+                <form class="barra" id="formBloqueo">
+                    <label>Fecha <input type="date" name="fecha" required></label>
+                    <label>Motivo <input name="motivo" minlength="2" maxlength="100" required></label>
+                    <button class="principal">Bloquear día</button>
+                </form>
+                <div id="tablaBloqueos"></div>
+            </section>
+
+            <section id="v-clientes" hidden>
+                <h2>Clientes</h2>
+                <form class="barra" id="formClientes">
+                    <label>Buscar <input name="buscar" placeholder="Nombre, teléfono o correo"></label>
+                    <button class="principal">Buscar</button>
+                </form>
+                <div id="tablaClientes"></div>
+            </section>
+
+            <section id="v-resumen" hidden>
+                <h2>Resumen de citas</h2>
+                <form class="barra" id="formResumen">
+                    <label>Desde <input type="date" name="desde" required></label>
+                    <label>Hasta <input type="date" name="hasta" required></label>
+                    <button class="principal">Generar</button>
+                </form>
+                <div class="cifras" id="cifras"></div>
+            </section>
+
+            <section id="v-asistente" hidden>
+                <h2>Cuenta de la asistente</h2>
+                <div id="tablaAsistentes"></div>
+                <h3>Crear cuenta</h3>
+                <form class="barra" id="formAsistente">
+                    <label>Nombre <input name="nombre" minlength="2" maxlength="80" required></label>
+                    <label>Correo <input type="email" name="correo" required></label>
+                    <label>Contraseña <input type="password" name="password" minlength="8" maxlength="72" autocomplete="new-password" required></label>
+                    <button class="principal">Crear</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <dialog id="dialogo">
+        <div class="cuerpo">
+            <h3 id="dialogoTitulo"></h3>
+            <div class="cuerpo" id="dialogoCuerpo"></div>
+            <p class="mensaje" id="dialogoMensaje" role="alert"></p>
+            <button type="button" id="dialogoCerrar">Cerrar</button>
+        </div>
+    </dialog>
+
+    <script src="/JS/api.js"></script>
+    <script src="/JS/admin.js"></script>
+</body>
+
+</html>
