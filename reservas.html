@@ -2,9 +2,9 @@
 <html lang="es">
 
 <head>
-    <meta charset="" utf-8">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RB Beauty Spa | belleza y cuidado profesional</title>
+    <title>RG Beauty Spa | belleza y cuidado profesional</title>
     <link rel="stylesheet" href="css/styleJose.css">
 </head>
 
@@ -45,56 +45,8 @@
                     Elige el tratamiento que deseas realizar.
                 </p>
 
-                <div class="servicios">
-
-                    <label class="servicio">
-                        <input type="radio" name="servicio" value="Corte de cabello" data-duracion="45 min">
-
-                        <div class="imagen-servicio">Imagen</div>
-
-                        <div>
-                            <h3>Corte de cabello</h3>
-                            <p>Duración referencial: 45 min</p>
-                            <span>Consultar precio</span>
-                        </div>
-                    </label>
-
-                    <label class="servicio">
-                        <input type="radio" name="servicio" value="Coloración" data-duracion="120 min">
-
-                        <div class="imagen-servicio">Imagen</div>
-
-                        <div>
-                            <h3>Coloración</h3>
-                            <p>Duración referencial: 120 min</p>
-                            <span>Consultar precio</span>
-                        </div>
-                    </label>
-
-                    <label class="servicio">
-                        <input type="radio" name="servicio" value="Limpieza facial" data-duracion="60 min">
-
-                        <div class="imagen-servicio">Imagen</div>
-
-                        <div>
-                            <h3>Limpieza facial</h3>
-                            <p>Duración referencial: 60 min</p>
-                            <span>Consultar precio</span>
-                        </div>
-                    </label>
-
-                    <label class="servicio">
-                        <input type="radio" name="servicio" value="Tratamiento capilar" data-duracion="90 min">
-
-                        <div class="imagen-servicio">Imagen</div>
-
-                        <div>
-                            <h3>Tratamiento capilar</h3>
-                            <p>Duración referencial: 90 min</p>
-                            <span>Consultar precio</span>
-                        </div>
-                    </label>
-
+                <div class="servicios" id="servicios">
+                    <p class="aviso">Cargando servicios...</p>
                 </div>
             </section>
 
@@ -114,11 +66,11 @@
                 <div class="calendario">
 
                     <div class="mes">
-                        <button onclick="cambiarMes(-1)">‹</button>
+                        <button type="button" onclick="cambiarMes(-1)" aria-label="Mes anterior">‹</button>
 
                         <h3 id="nombreMes"></h3>
 
-                        <button onclick="cambiarMes(1)">›</button>
+                        <button type="button" onclick="cambiarMes(1)" aria-label="Mes siguiente">›</button>
                     </div>
 
                     <div class="dias" id="calendario"></div>
@@ -150,20 +102,35 @@
                     Completa tus datos para solicitar la reserva.
                 </p>
 
-                <div class="datos">
+                <form id="formReserva" novalidate>
+                    <div class="datos">
+                        <input type="text" id="nombre" placeholder="Nombre *" autocomplete="given-name" maxlength="80" required>
+                        <input type="text" id="apellido" placeholder="Apellido *" autocomplete="family-name" maxlength="80" required>
+                        <input type="email" id="correo" placeholder="Correo electrónico *" autocomplete="email" maxlength="120" required>
+                        <input type="tel" id="telefono" placeholder="Teléfono móvil * (+569XXXXXXXX)" autocomplete="tel" maxlength="16" required>
+                    </div>
 
-                    <input type="text" id="nombre" placeholder="Nombre completo" required>
+                    <label class="consentimiento">
+                        <input type="checkbox" id="consentimiento" required>
+                        <span>Autorizo a RG Beauty a usar mis datos de contacto solo para gestionar mi reserva.
+                            No se compartirán con terceros (Ley N° 19.628).</span>
+                    </label>
 
-                    <input type="email" id="correo" placeholder="Correo electrónico" required>
+                    <p class="mensaje" id="mensaje" role="alert"></p>
 
-                    <input type="tel" id="telefono" placeholder="Número de teléfono" required>
+                    <button type="submit" class="btn-reservar" id="btnReservar">
+                        Confirmar reserva
+                    </button>
+                </form>
 
-                </div>
+            </section>
 
-                <button class="btn-reservar" onclick="reservar()">
-                    Confirmar reserva
-                </button>
-
+            <!-- COMPROBANTE -->
+            <section class="seccion comprobante" id="comprobante" hidden tabindex="-1">
+                <h2>¡Tu cita está confirmada!</h2>
+                <p>Guarda o toma una captura de este comprobante.</p>
+                <dl id="datosComprobante"></dl>
+                <button type="button" class="btn-reservar" onclick="location.reload()">Hacer otra reserva</button>
             </section>
 
         </main>
@@ -200,6 +167,11 @@
                 <strong id="resDuracion">Según servicio</strong>
             </div>
 
+            <div class="detalle">
+                <span>Precio</span>
+                <strong id="resPrecio">Según servicio</strong>
+            </div>
+
             <div class="ayuda">
                 <strong>¿Necesitas ayuda?</strong>
 
@@ -218,6 +190,7 @@
         </aside>
 
     </div>
+    <script src="JS/api.js"></script>
     <script src="JS/main.js"></script>
 </body>
 

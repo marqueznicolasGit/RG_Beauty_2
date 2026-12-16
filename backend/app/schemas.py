@@ -1,4 +1,4 @@
-"""Validación estricta de todo lo que llega al servidor (Actividad 5.2)."""
+"""Validación estricta de todo lo que llega al servidor."""
 from datetime import date, time
 from typing import Annotated, Literal
 

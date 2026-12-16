@@ -1,4 +1,4 @@
-"""MongoDB: logs_auditoria y notificaciones_whatsapp (Actividad 4.3).
+"""MongoDB: logs_auditoria y notificaciones_whatsapp.
 
 Se ejecuta en segundo plano, después del COMMIT en PostgreSQL. Si MongoDB o WhatsApp fallan,
 el error queda en logs/errores.log y la reserva NO se deshace.

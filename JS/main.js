@@ -1,253 +1,204 @@
-// VARIABLES
+// reservas.html: catálogo, disponibilidad y reserva conectados a la base de datos
 
-        let fechaActual = new Date();
-        fechaActual.setDate(1);
+const $ = id => document.getElementById(id);
+const nombresMeses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+    "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+const nombresDias = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
 
-        let fechaSeleccionada = "";
-        let horarioSeleccionado = "";
+let fechaActual = new Date();
+fechaActual.setDate(1);
 
-        // SELECCIONAR SERVICIO
+let servicio = null;
+let fechaSeleccionada = "";      // formato AAAA-MM-DD
+let horarioSeleccionado = "";
+let consultaActual = 0;          // descarta respuestas atrasadas
 
-        document.querySelectorAll('input[name="servicio"]')
-            .forEach(input => {
+function mostrarResumen() {
+    $("resServicio").textContent = servicio ? servicio.nombre : "Por seleccionar";
+    $("resDuracion").textContent = servicio ? servicio.duracion_min + " min" : "Según servicio";
+    $("resPrecio").textContent = servicio ? formatoPrecio(servicio.precio) : "Según servicio";
+    $("resFecha").textContent = fechaSeleccionada ? formatoFecha(fechaSeleccionada) : "Por seleccionar";
+    $("resHorario").textContent = horarioSeleccionado || "Por seleccionar";
+}
 
-                input.addEventListener("change", function () {
+function avisoHorarios(texto) {
+    $("horarios").replaceChildren(crear("p", { class: "aviso" }, texto));
+}
 
-                    document.querySelectorAll(".servicio")
-                        .forEach(s => s.classList.remove("seleccionado"));
+// 1. SERVICIOS
+async function cargarServicios() {
+    try {
+        const servicios = await api("/servicios");
+        $("servicios").replaceChildren(...servicios.map(s => crear("label", { class: "servicio" },
+            crear("input", { type: "radio", name: "servicio", value: s.id_servicio, onchange: evento => elegirServicio(s, evento.target) }),
+            crear("div", { class: "imagen-servicio" }, "RG"),
+            crear("div", {},
+                crear("h3", {}, s.nombre),
+                s.descripcion ? crear("p", {}, s.descripcion) : null,
+                crear("p", {}, `Duración referencial: ${s.duracion_min} min`),
+                crear("span", {}, formatoPrecio(s.precio))))));
+        if (!servicios.length) $("servicios").replaceChildren(crear("p", { class: "aviso" }, "No hay servicios disponibles."));
+    } catch (error) {
+        $("servicios").replaceChildren(crear("p", { class: "mensaje" }, error.message));
+    }
+}
 
-                    this.closest(".servicio")
-                        .classList.add("seleccionado");
+function elegirServicio(nuevo, input) {
+    document.querySelectorAll(".servicio").forEach(s => s.classList.remove("seleccionado"));
+    input.closest(".servicio").classList.add("seleccionado");
+    servicio = nuevo;
+    horarioSeleccionado = "";
+    mostrarResumen();
+    cargarHorarios();
+}
 
-                    document.getElementById("resServicio").textContent =
-                        this.value;
+// 2. CALENDARIO
+async function generarCalendario() {
+    const calendario = $("calendario");
+    const anio = fechaActual.getFullYear();
+    const mes = fechaActual.getMonth();
+    $("nombreMes").textContent = nombresMeses[mes] + " " + anio;
 
-                    document.getElementById("resDuracion").textContent =
-                        this.dataset.duracion;
+    let inhabiles = new Set();
+    try {
+        inhabiles = new Set((await api(`/calendario?anio=${anio}&mes=${mes + 1}`)).inhabiles);
+    } catch (error) {
+        avisoHorarios(error.message);
+    }
+    if (mes !== fechaActual.getMonth() || anio !== fechaActual.getFullYear()) return;
 
-                });
+    const hoy = new Date();
+    hoy.setHours(0, 0, 0, 0);
+    const primerDia = (new Date(anio, mes, 1).getDay() + 6) % 7;
+    const celdas = nombresDias.map(d => crear("span", { class: "nombre-dia" }, d));
+    for (let i = 0; i < primerDia; i++) celdas.push(crear("span", { class: "dia vacio" }));
 
+    for (let dia = 1; dia <= new Date(anio, mes + 1, 0).getDate(); dia++) {
+        const fecha = new Date(anio, mes, dia);
+        const iso = fechaISO(fecha);
+        const elemento = crear("span", { class: "dia", "data-fecha": iso }, String(dia));
+        if (fecha < hoy || inhabiles.has(iso)) {
+            elemento.classList.add("deshabilitado");
+        } else {
+            if (iso === fechaSeleccionada) elemento.classList.add("activo");
+            elemento.addEventListener("click", () => {
+                document.querySelectorAll(".dia").forEach(d => d.classList.remove("activo"));
+                elemento.classList.add("activo");
+                fechaSeleccionada = iso;
+                horarioSeleccionado = "";
+                mostrarResumen();
+                cargarHorarios();
             });
-
-        // CALENDARIO
-
-        const nombresMeses = [
-            "Enero", "Febrero", "Marzo", "Abril",
-            "Mayo", "Junio", "Julio", "Agosto",
-            "Septiembre", "Octubre", "Noviembre", "Diciembre"
-        ];
-
-        const nombresDias = [
-            "Lun", "Mar", "Mié", "Jue",
-            "Vie", "Sáb", "Dom"
-        ];
-
-        function generarCalendario() {
-
-            const calendario = document.getElementById("calendario");
-
-            calendario.innerHTML = "";
-
-            let anio = fechaActual.getFullYear();
-            let mes = fechaActual.getMonth();
-
-            document.getElementById("nombreMes").textContent =
-                nombresMeses[mes] + " " + anio;
-
-            nombresDias.forEach(dia => {
-
-                let elemento = document.createElement("span");
-
-                elemento.textContent = dia;
-                elemento.className = "nombre-dia";
-
-                calendario.appendChild(elemento);
-
-            });
-
-            let primerDia = new Date(anio, mes, 1).getDay();
-
-            primerDia = (primerDia + 6) % 7;
-
-            let cantidadDias = new Date(anio, mes + 1, 0).getDate();
-
-            for (let i = 0; i < primerDia; i++) {
-
-                let vacio = document.createElement("span");
-
-                vacio.className = "dia vacio";
-
-                calendario.appendChild(vacio);
-
-            }
-
-            for (let dia = 1; dia <= cantidadDias; dia++) {
-
-                let elemento = document.createElement("span");
-
-                elemento.className = "dia";
-                elemento.textContent = dia;
-
-                let fecha = new Date(anio, mes, dia);
-
-                let hoy = new Date();
-                hoy.setHours(0, 0, 0, 0);
-
-                if (fecha < hoy || fecha.getDay() === 0) {
-
-                    elemento.classList.add("deshabilitado");
-
-                } else {
-
-                    elemento.addEventListener("click", () => {
-
-                        document.querySelectorAll(".dia")
-                            .forEach(d => d.classList.remove("activo"));
-
-                        elemento.classList.add("activo");
-
-                        fechaSeleccionada =
-                            `${dia}/${mes+1}/${anio}`;
-
-                        document.getElementById("resFecha")
-                            .textContent = fechaSeleccionada;
-
-                        horarioSeleccionado = "";
-
-                        document.getElementById("resHorario")
-                            .textContent = "Por seleccionar";
-
-                        generarHorarios();
-
-                    });
-
-                }
-
-                calendario.appendChild(elemento);
-
-            }
-
         }
+        celdas.push(elemento);
+    }
+    calendario.replaceChildren(...celdas);
+}
 
-        // CAMBIAR MES
+function cambiarMes(cantidad) {
+    fechaActual.setMonth(fechaActual.getMonth() + cantidad);
+    const hoy = new Date();
+    hoy.setDate(1);
+    if (fechaActual < hoy) fechaActual = new Date(hoy);
+    generarCalendario();
+}
 
-        function cambiarMes(cantidad) {
-
-            fechaActual.setMonth(fechaActual.getMonth() + cantidad);
-
-            let hoy = new Date();
-            hoy.setDate(1);
-
-            if (fechaActual < hoy) {
-                fechaActual = new Date(hoy);
+async function cargarHorarios() {
+    const consulta = ++consultaActual;
+    if (!fechaSeleccionada) return avisoHorarios("Primero selecciona una fecha.");
+    if (!servicio) return avisoHorarios("Selecciona un servicio para ver las horas libres.");
+    avisoHorarios("Buscando horas libres...");
+    try {
+        const datos = await api(`/disponibilidad?id_servicio=${servicio.id_servicio}&fecha=${fechaSeleccionada}`);
+        if (consulta !== consultaActual) return;
+        if (!datos.horas.length) return avisoHorarios(datos.mensaje);
+        $("horarios").replaceChildren(...datos.horas.map(hora => crear("button", {
+            type: "button",
+            class: "horario" + (hora === horarioSeleccionado ? " activo" : ""),
+            onclick: evento => {
+                document.querySelectorAll(".horario").forEach(h => h.classList.remove("activo"));
+                evento.target.classList.add("activo");
+                horarioSeleccionado = hora;
+                mostrarResumen();
             }
+        }, hora)));
+    } catch (error) {
+        if (consulta === consultaActual) avisoHorarios(error.message);
+    }
+}
 
-            fechaSeleccionada = "";
+// 3. CONFIRMAR RESERVA
+function normalizarTelefono(texto) {
+    const numero = texto.replace(/[\s\-()]/g, "");
+    if (/^9\d{8}$/.test(numero)) return "+56" + numero;
+    if (/^569\d{8}$/.test(numero)) return "+" + numero;
+    return numero;
+}
+
+function marcarErrores(campos) {
+    ["nombre", "apellido", "correo", "telefono"].forEach(id => $(id).classList.toggle("error", campos.includes(id)));
+    document.querySelector(".consentimiento").classList.toggle("error", campos.includes("consentimiento"));
+}
+
+async function reservar(evento) {
+    evento.preventDefault();
+    const mensaje = $("mensaje");
+    mensaje.textContent = "";
+
+    const datos = {
+        nombre: $("nombre").value.trim(),
+        apellido: $("apellido").value.trim(),
+        correo: $("correo").value.trim(),
+        telefono: normalizarTelefono($("telefono").value)
+    };
+
+    const invalidos = [];
+    if (datos.nombre.length < 2) invalidos.push("nombre");
+    if (datos.apellido.length < 2) invalidos.push("apellido");
+    if (!datos.correo || !$("correo").checkValidity()) invalidos.push("correo");
+    if (!/^\+569\d{8}$/.test(datos.telefono)) invalidos.push("telefono");
+    if (!$("consentimiento").checked) invalidos.push("consentimiento");
+    marcarErrores(invalidos);
+
+    if (!servicio) return mensaje.textContent = "Selecciona un servicio.";
+    if (!fechaSeleccionada) return mensaje.textContent = "Selecciona una fecha.";
+    if (!horarioSeleccionado) return mensaje.textContent = "Selecciona un horario.";
+    if (invalidos.length) return mensaje.textContent = "Completa o corrige los campos marcados.";
+
+    $("btnReservar").disabled = true;
+    try {
+        const cita = await api("/reservas", "POST", {
+            ...datos, consentimiento: true, id_servicio: servicio.id_servicio,
+            fecha: fechaSeleccionada, hora_inicio: horarioSeleccionado
+        });
+        mostrarComprobante(cita);
+    } catch (error) {
+        mensaje.textContent = error.message;
+        marcarErrores(error.campos || []);
+        if (error.status === 409) {
             horarioSeleccionado = "";
-
-            document.getElementById("resFecha").textContent =
-                "Por seleccionar";
-
-            document.getElementById("resHorario").textContent =
-                "Por seleccionar";
-
-            generarCalendario();
-
-            document.getElementById("horarios").innerHTML =
-                '<p style="font-size:11px;color:#999">Selecciona una fecha.</p>';
-
+            mostrarResumen();
+            cargarHorarios();
         }
+    } finally {
+        $("btnReservar").disabled = false;
+    }
+}
 
-        // GENERAR HORARIOS
+function mostrarComprobante(cita) {
+    const filas = [
+        ["Reserva N°", cita.id_cita], ["Cliente", `${cita.nombre} ${cita.apellido}`],
+        ["Servicio", cita.servicio], ["Fecha", formatoFecha(cita.fecha)],
+        ["Horario", `${cita.hora} a ${cita.hora_fin}`], ["Precio", formatoPrecio(cita.precio)],
+        ["Estado", cita.estado]
+    ];
+    $("datosComprobante").replaceChildren(...filas.flatMap(([t, v]) => [crear("dt", {}, t), crear("dd", {}, String(v))]));
+    document.querySelectorAll("main > .seccion").forEach(s => s.hidden = s.id !== "comprobante");
+    $("comprobante").focus();
+}
 
-        function generarHorarios() {
-
-            const horarios = document.getElementById("horarios");
-
-            horarios.innerHTML = "";
-
-            const horas = [
-                "09:00", "10:00", "11:00",
-                "12:00", "14:00", "15:00",
-                "16:00", "17:00"
-            ];
-
-            horas.forEach(hora => {
-
-                let boton = document.createElement("button");
-
-                boton.className = "horario";
-                boton.textContent = hora;
-
-                boton.addEventListener("click", () => {
-
-                    document.querySelectorAll(".horario")
-                        .forEach(h => h.classList.remove("activo"));
-
-                    boton.classList.add("activo");
-
-                    horarioSeleccionado = hora;
-
-                    document.getElementById("resHorario")
-                        .textContent = hora;
-
-                });
-
-                horarios.appendChild(boton);
-
-            });
-
-        }
-
-        // CONFIRMAR RESERVA
-
-        function reservar() {
-
-            let servicio = document.querySelector(
-                'input[name="servicio"]:checked'
-            );
-
-            let nombre = document.getElementById("nombre").value.trim();
-
-            let correo = document.getElementById("correo").value.trim();
-
-            let telefono = document.getElementById("telefono").value.trim();
-
-            if (!servicio) {
-                alert("Selecciona un servicio.");
-                return;
-            }
-
-            if (!fechaSeleccionada) {
-                alert("Selecciona una fecha.");
-                return;
-            }
-
-            if (!horarioSeleccionado) {
-                alert("Selecciona un horario.");
-                return;
-            }
-
-            if (!nombre || !correo || !telefono) {
-                alert("Completa todos tus datos personales.");
-                return;
-            }
-
-            if (!document.getElementById("correo").checkValidity()) {
-                alert("Ingresa un correo electrónico válido.");
-                return;
-            }
-
-            alert(
-                "¡Solicitud de reserva completada!\n\n" +
-                "Cliente: " + nombre + "\n" +
-                "Servicio: " + servicio.value + "\n" +
-                "Fecha: " + fechaSeleccionada + "\n" +
-                "Horario: " + horarioSeleccionado
-            );
-
-        }
-
-        // INICIAR CALENDARIO
-
-        generarCalendario();
+$("formReserva").addEventListener("submit", reservar);
+// Quita la marca roja apenas la persona corrige el campo
+$("formReserva").addEventListener("input", e => (e.target.closest(".consentimiento") || e.target).classList.remove("error"));
+cargarServicios();
+generarCalendario();

@@ -1,4 +1,4 @@
-"""Punto de entrada:  uvicorn app.main:app --reload   (desde la carpeta backend)"""
+"""Punto de entrada para levantar el servidor:  uvicorn app.main:app --reload   (desde la carpeta backend)"""
 from fastapi import Depends, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
